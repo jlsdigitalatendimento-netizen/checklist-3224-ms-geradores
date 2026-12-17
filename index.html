@@ -43,7 +43,7 @@ button,input{font:inherit;color:inherit}
  <div class="w">
   <div class="top"><span><b>MS Geradores</b> · Controle de qualidade</span><span>Projeto <b>3224</b> · Actemium / Petrobras</span></div>
   <h1>Checklist de documentação</h1>
-  <p>Certificados de materiais, relatórios de ensaio e ITs preenchidas que compõem o data book do projeto. Marque o status de cada item; tudo fica salvo nesta página.</p>
+  <p>Certificados de materiais, relatórios de ensaio e ITs preenchidas que compõem o data book do projeto. Marque o status de cada item; o andamento é salvo e compartilhado com todos que abrem este link.</p>
   <div class="mass">
    <div class="big" id="pct">0<small>%</small></div>
    <div class="bars" id="bars"></div>
@@ -205,18 +205,22 @@ function filter(){
 }
 function flag(t){$('#flag').textContent=t}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
-function queue(){clearTimeout(T);flag('Alterações pendentes…');T=setTimeout(save,1200)}
-async function save(){
- try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
- if(!A){flag('Salvo só neste navegador');return}
- const c=PR.cloneNode(true);
- for(const p of [c.querySelector('head'),c.querySelector('body')])for(const el of [...p.children])if(!el.hasAttribute('data-k'))el.remove();
- c.querySelector('#st').textContent=JSON.stringify(S).replace(/</g,'\\u003c');
- flag('Salvando…');
- try{await A.publish('<!DOCTYPE html>\n'+c.outerHTML);flag('Salvo')}
- catch(e){const m=String(e?.code||e?.message||e);flag(/not_(granted|writer)/.test(m)?'Somente leitura – alterações não são salvas':/conflict/.test(m)?'Outra pessoa salvou ao mesmo tempo; página recarregada':'Não foi possível salvar')}
+const DB='https://checklist-3224-ms-default-rtdb.firebaseio.com/p3224/i';
+const cache=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const clean=v=>{if(!v||typeof v!=='object')return null;const s=+v.s;return {s:s>=0&&s<=3?Math.floor(s):0,n:typeof v.n==='string'?v.n.slice(0,300):'',d:typeof v.d==='string'?v.d.slice(0,10):''}};
+async function put(id){
+ flag('Salvando…');cache();
+ try{const r=await fetch(DB+'/'+encodeURIComponent(id)+'.json',{method:'PUT',body:JSON.stringify(g(id))});if(!r.ok)throw r.status;flag('Salvo · compartilhado')}
+ catch(e){flag('Sem conexão – não salvou. Tente de novo.')}
 }
-function set(id,patch){S.i[id]={...g(id),...patch,d:today()};queue()}
+function set(id,patch){S.i[id]={...g(id),...patch,d:today()};put(id)}
+function row(id){
+ const it=document.querySelector('.it[data-id="'+CSS.escape(id)+'"]');if(!it)return;const v=g(id);
+ it.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.s===v.s)));
+ const inp=it.querySelector('input');if(inp&&document.activeElement!==inp)inp.value=v.n;
+ it.querySelector('small').textContent=v.d?'Atualizado em '+v.d:'\u00a0';
+}
+function remote(all){S.i={};for(const k in (all||{})){const c=clean(all[k]);if(c)S.i[k]=c}cache();G.forEach(gr=>gr.items.forEach(x=>row(x[0])));stats();filter()}
 
 $('#main').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const it=b.closest('.it');const k=+b.dataset.s;
  set(it.dataset.id,{s:k});it.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.s===k)));
@@ -245,7 +249,16 @@ function start(d){if(d&&d.f){f=d.f;document.querySelectorAll('[data-f]').forEach
 const H=window.claude?.hot;H?.snapshot?.(()=>({f,q}));
 H?.ready?H.ready(start):start(H?.data??{});
 flag('Conectando…');
-(window.claude?.use?window.claude.use('artifact'):Promise.resolve(null)).then(a=>{A=a;flag(a?'Sincronizado':'Salvo só neste navegador')}).catch(()=>flag('Salvo só neste navegador'));
+try{
+ const es=new EventSource(DB+'.json');
+ const on=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}if(!m)return;const p=(m.path||'/').split('/').filter(Boolean);
+  if(!p.length){if(e.type==='put')remote(m.data);else{const all={...S.i,...(m.data||{})};remote(all)}flag('Sincronizado · compartilhado');return}
+  const id=p[0];let v;
+  if(p.length===1)v=m.data;else{v={...g(id)};v[p[1]]=m.data}
+  const c=clean(v);if(c)S.i[id]=c;else delete S.i[id];cache();row(id);stats();filter()};
+ es.addEventListener('put',on);es.addEventListener('patch',on);
+ es.onerror=()=>flag('Reconectando…');
+}catch(e){flag('Sem conexão com o banco de dados')}
 }
 </script>
 </body>
