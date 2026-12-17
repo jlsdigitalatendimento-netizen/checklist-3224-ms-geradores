@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-k>
+<head data-k>
+<meta charset="utf-8" data-k>
+<meta name="viewport" content="width=device-width,initial-scale=1" data-k>
+<title data-k>Checklist 3224 – MS Geradores</title>
+<meta name="claude:search" content="Checklist de documentação de qualidade de um projeto industrial de grupo gerador: certificados de materiais, relatórios de ensaio e instruções de trabalho preenchidas. Cada item tem um status (pendente, solicitado, recebido, aprovado), observação e data, com barra de progresso geral e por seção. Parece um data book / controle de documentos de fornecedor, em preto, branco e vermelhão." data-k>
+<link rel="preconnect" href="https://fonts.googleapis.com" data-k>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet" data-k>
+<style data-k>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f3eee9);--mut:light-dark(#686868,#a59c95);--line:light-dark(#e4e2df,#2c2420);--card:light-dark(#f5f4f2,#1b1411);--acc:#ff4a1c;--acc2:light-dark(#d93a10,#ff6a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}html{scroll-padding-top:120px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-k>
+
+<style data-k>
+.hero{background:#0c0a09;color:#f3eee9;padding:28px 0 0;overflow:hidden}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:baseline;font-size:14px;color:#b9b0a8}
+.top b{color:#fff;font-weight:600}
+.hero h1{font-size:clamp(34px,6vw,52px);margin:18px 0 6px;color:#fff}
+.hero p{margin:0;color:#c9c1ba;max-width:62ch}
+.mass{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:28px;align-items:end;margin-top:26px}
+.big{font-size:clamp(96px,20vw,210px);color:var(--acc);letter-spacing:-.02em;margin-bottom:-.12em}
+.big small{font-size:.38em;color:#f3eee9;margin-left:4px}
+.bars{display:grid;gap:14px;padding-bottom:28px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:14px;color:#c9c1ba}
+.bar b{color:#fff;font-weight:600}
+.track{grid-column:1/-1;height:10px;background:#2a2320;position:relative}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--acc)}
+.track i+i{background:#f3eee9;opacity:.35}
+@media(max-width:640px){.mass{grid-template-columns:1fr;gap:4px}}
+</style>
+<header class="hero" data-k>
+ <div class="w">
+  <div class="top"><span><b>MS Geradores</b> · Controle de qualidade</span><span>Projeto <b>3224</b> · Actemium / Petrobras</span></div>
+  <h1>Checklist de documentação</h1>
+  <p>Certificados de materiais, relatórios de ensaio e ITs preenchidas que compõem o data book do projeto. Marque o status de cada item; tudo fica salvo nesta página.</p>
+  <div class="mass">
+   <div class="big" id="pct">0<small>%</small></div>
+   <div class="bars" id="bars"></div>
+  </div>
+ </div>
+</header>
+
+<style data-k>
+.bar2{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0}
+.tools input{flex:1 1 220px;height:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);font-size:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:44px;padding:0 14px;border:1px solid var(--line);background:none;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.act{height:44px;padding:0 16px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer;font-size:14px}
+.act.alt{background:none;color:var(--ink);border:1px solid var(--ink)}
+.nav{display:flex;gap:18px;font-size:14px;padding-bottom:10px;white-space:nowrap}
+.nav a{color:var(--mut);text-decoration:none;flex:none}.nav a:hover{color:var(--ink)}
+#flag{font-size:13px;color:var(--mut);margin-left:auto}
+@media(max-width:900px){.bar2{position:static}}
+</style>
+<div class="bar2" data-k>
+ <div class="w">
+  <div class="tools">
+   <input id="q" type="search" placeholder="Buscar item, marca, código…" aria-label="Buscar">
+   <div class="chips" id="chips">
+    <button class="chip" data-f="all" aria-pressed="true">Todos</button>
+    <button class="chip" data-f="open" aria-pressed="false">Em aberto</button>
+    <button class="chip" data-f="done" aria-pressed="false">Aprovados</button>
+   </div>
+  </div>
+  <div class="tools" style="padding-top:0">
+   <button class="act" id="cpCert">Copiar pedido de certificados pendentes</button>
+   <button class="act alt" id="cpAll">Copiar resumo de pendências</button>
+   <span id="flag" role="status"></span>
+  </div>
+  <nav class="nav scroll" id="nav"></nav>
+ </div>
+</div>
+
+<style data-k>
+main{padding:10px 0 60px}
+section{padding-top:34px}
+.sh{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.sh h2{font-size:clamp(28px,4vw,40px)}
+.sh span{color:var(--mut);font-size:15px}
+.sh span b{color:var(--acc2)}
+.it{display:grid;grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr);gap:10px 22px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.it[hidden]{display:none}
+.nm{font-weight:600}
+.mt{font-size:14px;color:var(--mut)}
+.mt code{font-family:inherit;color:var(--ink);font-weight:500}
+.seg{display:flex;border:1px solid var(--line)}
+.seg button{min-height:44px;padding:0 11px;border:0;border-left:1px solid var(--line);background:none;cursor:pointer;font-size:13px;color:var(--mut);white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{color:var(--bg);background:var(--ink);font-weight:600}
+.seg button[aria-pressed=true].s0{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.seg button[aria-pressed=true].s3{background:var(--acc);color:#fff}
+.nt{display:grid;gap:2px}
+.nt input{height:44px;padding:0 12px;border:1px solid var(--line);background:var(--card);font-size:16px;width:100%}
+.nt small{font-size:13px;color:var(--mut)}
+.empty{padding:20px 0;color:var(--mut)}
+@media(max-width:1000px){.it{grid-template-columns:minmax(0,1fr) auto}.nt{grid-column:1/-1}}
+@media(max-width:640px){.it{grid-template-columns:1fr}.seg{overflow-x:auto}.seg button{flex:1 0 auto}}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+</style>
+<main class="w" id="main" data-k></main>
+<footer data-k><div class="w">MS Geradores · Projeto 3224 Actemium / Petrobras · Progresso conta cada etapa de status (pendente → aprovado).</div></footer>
+<div id="toast" role="status" data-k></div>
+
+<script type="application/json" id="st" data-k>{}</script>
+<script data-k>
+{
+const $=s=>document.querySelector(s);
+const PR=document.documentElement.cloneNode(true);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G=[
+ {id:'cert',t:'Certificados de qualidade',sub:'Materiais e componentes',st:['Pendente','Solicitado','Recebido','Aprovado'],items:[
+  ['c01','Transformador de corrente','SASSI','ST42','3 un.'],
+  ['c02','Transformador de corrente','SASSI','ST30B','1 un.'],
+  ['c03','Disjuntor geral de entrada','ABB'],
+  ['c04','Motorização do disjuntor principal','ABB'],
+  ['c05','Conjunto de contato','ABB'],
+  ['c06','Contato de disjuntor inserido/extraído','ABB'],
+  ['c07','Bobina de abertura','ABB'],
+  ['c08','Bobina de fechamento','ABB'],
+  ['c09','Contato de alarme','ABB'],
+  ['c10','Disjuntor de proteção','ABB','SJ203T'],
+  ['c11','Disjuntor de proteção','ABB','SJ202T'],
+  ['c12','Sensor trifásico de tensão de rede/gerador','DIGIMEC'],
+  ['c13','Dispositivo de proteção contra surtos','CLAMPER'],
+  ['c14','Regulador de tensão eletrônico','KVA','K38P1'],
+  ['c15','USCA','DSE','7420MKII'],
+  ['c16','Módulo de expansão','DSE'],
+  ['c17','Resistência de aquecimento','IMC'],
+  ['c18','Transformador de potencial','SASSI'],
+  ['c19','Sensor de temperatura','LIOHM'],
+  ['c20','Disjuntor de proteção','ABB','1SDA066808R1'],
+  ['c21','Bateria 12 V – 150 Ah'],
+  ['c22','Termômetro analógico','TUROTEST'],
+  ['c23','Manômetro de óleo','TUROTEST'],
+  ['c24','Multimedidor digital','TOYAMA'],
+  ['c25','Resistência de aquecimento do gerador','WEG'],
+  ['c26','Chapas'],
+  ['c27','Pintura da carenagem'],
+  ['c28','Jateamento']]},
+ {id:'rel',t:'Relatórios',sub:'Ensaios e inspeções',st:['Pendente','Em execução','Emitido','Aprovado'],items:[
+  ['r01','Relatório do tanque'],
+  ['r02','Relatório de estanqueidade da bacia'],
+  ['r03','Relatório de espessura da camada de tinta','','Ref. IT.PINT.003'],
+  ['r04','Relatório de torque','','Ref. IT.MON.002'],
+  ['r05','Relatório dimensional','','Ref. IT.CQ.003']]},
+ {id:'it',t:'Instruções de trabalho',sub:'ITs preenchidas',st:['Pendente','Em preenchimento','Preenchida','Aprovada'],items:[
+  ['IT.CAR.001','Inspeção visual da carenagem'],
+  ['IT.COM.006','Teste funcional do sistema'],
+  ['IT.CQ.003','Controle dimensional'],
+  ['IT.ELT.004','Teste de rigidez dielétrica'],
+  ['IT.ELT.005','Ensaio de isolamento elétrico'],
+  ['IT.FAB.001','Inspeção visual de fabricação mecânica'],
+  ['IT.ID.002','Identificação e etiquetagem'],
+  ['IT.LOG.001','Procedimento de embalagem e embarque'],
+  ['IT.MON.002','Aplicação e verificação de torque'],
+  ['IT.PINT.003','Inspeção final de pintura'],
+  ['IT.REC.001','Recebimento e inspeção de materiais']]}
+];
+const K='ms3224-checklist';
+let S;try{S=JSON.parse($('#st').textContent||'{}')}catch(e){S={}}
+if(!S.i){S={i:{}};try{const l=JSON.parse(localStorage.getItem(K)||'null');if(l&&l.i)S=l}catch(e){}}
+let f='all',q='',A=null,T=null;
+const g=id=>S.i[id]||{s:0,n:'',d:''};
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()};
+const meta=(gr,x)=>gr.id==='it'?'<code>'+esc(x[0])+'</code>':[x[2],x[3],x[4]].filter(Boolean).map((v,k)=>k===1&&x[3]&&!String(x[3]).startsWith('Ref')?'<code>'+esc(v)+'</code>':esc(v)).join(' · ');
+const name=(gr,x)=>gr.id==='it'?x[1]:x[1];
+
+function render(){
+ $('#nav').innerHTML=G.map(gr=>'<a href="#'+gr.id+'">'+esc(gr.t)+'</a>').join('');
+ $('#main').innerHTML=G.map(gr=>'<section id="'+gr.id+'"><div class="sh"><h2>'+esc(gr.t)+'</h2><span data-c="'+gr.id+'"></span></div>'+
+  gr.items.map(x=>{const v=g(x[0]);return '<div class="it" data-id="'+esc(x[0])+'" data-g="'+gr.id+'"><div><div class="nm">'+esc(name(gr,x))+'</div><div class="mt">'+(meta(gr,x)||'&nbsp;')+'</div></div>'+
+   '<div class="seg" role="group" aria-label="Status">'+gr.st.map((s,k)=>'<button class="s'+k+'" data-s="'+k+'" aria-pressed="'+(v.s===k)+'">'+esc(s)+'</button>').join('')+'</div>'+
+   '<label class="nt"><input id="n-'+esc(x[0])+'" placeholder="Observação (fornecedor, nº do certificado…)" value="'+esc(v.n)+'"><small>'+(v.d?'Atualizado em '+esc(v.d):'&nbsp;')+'</small></label></div>'}).join('')+
+  '<div class="empty" hidden>Nenhum item neste filtro.</div></section>').join('');
+ stats();filter();
+}
+function stats(){
+ let tot=0,sum=0;
+ const rows=G.map(gr=>{let s=0,ap=0;gr.items.forEach(x=>{const v=g(x[0]).s;s+=v;ap+=v===3?1:0});tot+=gr.items.length*3;sum+=s;
+  const c=document.querySelector('[data-c="'+gr.id+'"]');if(c)c.innerHTML='<b>'+ap+'</b> de '+gr.items.length+' aprovados';
+  return {gr,ap,p:s/(gr.items.length*3)*100,a:ap/gr.items.length*100}});
+ $('#pct').innerHTML=Math.round(sum/tot*100)+'<small>%</small>';
+ $('#bars').innerHTML=rows.map(r=>'<div class="bar"><span><b>'+esc(r.gr.t)+'</b></span><span>'+r.ap+'/'+r.gr.items.length+' aprovados</span><div class="track"><i style="width:'+r.a+'%"></i><i style="width:'+r.p+'%"></i></div></div>').join('');
+}
+function filter(){
+ const qq=q.trim().toLowerCase();
+ document.querySelectorAll('section').forEach(sec=>{let n=0;
+  sec.querySelectorAll('.it').forEach(el=>{const v=g(el.dataset.id).s;const ok=(f==='all'||(f==='open'&&v<3)||(f==='done'&&v===3))&&(!qq||el.textContent.toLowerCase().includes(qq)||($('#n-'+CSS.escape(el.dataset.id))?.value||'').toLowerCase().includes(qq));el.hidden=!ok;n+=ok?1:0});
+  sec.querySelector('.empty').hidden=n>0});
+}
+function flag(t){$('#flag').textContent=t}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+function queue(){clearTimeout(T);flag('Alterações pendentes…');T=setTimeout(save,1200)}
+async function save(){
+ try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+ if(!A){flag('Salvo só neste navegador');return}
+ const c=PR.cloneNode(true);
+ for(const p of [c.querySelector('head'),c.querySelector('body')])for(const el of [...p.children])if(!el.hasAttribute('data-k'))el.remove();
+ c.querySelector('#st').textContent=JSON.stringify(S).replace(/</g,'\\u003c');
+ flag('Salvando…');
+ try{await A.publish('<!DOCTYPE html>\n'+c.outerHTML);flag('Salvo')}
+ catch(e){const m=String(e?.code||e?.message||e);flag(/not_(granted|writer)/.test(m)?'Somente leitura – alterações não são salvas':/conflict/.test(m)?'Outra pessoa salvou ao mesmo tempo; página recarregada':'Não foi possível salvar')}
+}
+function set(id,patch){S.i[id]={...g(id),...patch,d:today()};queue()}
+
+$('#main').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const it=b.closest('.it');const k=+b.dataset.s;
+ set(it.dataset.id,{s:k});it.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.s===k)));
+ it.querySelector('small').textContent='Atualizado em '+today();stats();filter()});
+$('#main').addEventListener('change',e=>{const i=e.target.closest('input');if(!i)return;const it=i.closest('.it');set(it.dataset.id,{n:i.value.trim()});it.querySelector('small').textContent='Atualizado em '+today()});
+$('#q').addEventListener('input',e=>{q=e.target.value;filter()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;f=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filter()});
+
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){toast('Não deu para copiar neste navegador')}}
+const label=x=>[x[1],x[2],x[3],x[4]].filter(v=>v&&!String(v).startsWith('Ref')).join(' – ');
+$('#cpCert').addEventListener('click',()=>{
+ const c=G[0].items.filter(x=>g(x[0]).s<2),r=G[1].items.filter(x=>g(x[0]).s<2);
+ if(!c.length&&!r.length){toast('Nenhum certificado ou relatório pendente');return}
+ let t='Projeto 3224 – Actemium/Petrobras\n\n';
+ if(c.length)t+='Por gentileza, solicito que providenciem e disponibilizem os *certificados de qualidade* dos seguintes materiais e componentes:\n\n'+c.map(x=>'- '+label(x)).join('\n')+'\n\n';
+ if(r.length)t+='Relatórios necessários:\n\n'+r.map(x=>'- '+x[1]+';').join('\n');
+ copy(t.trim(),'Pedido copiado ('+(c.length+r.length)+' itens)')});
+$('#cpAll').addEventListener('click',()=>{
+ let t='*Pendências – Projeto 3224 Actemium/Petrobras* ('+today()+')\n';
+ G.forEach(gr=>{const o=gr.items.filter(x=>g(x[0]).s<3);if(!o.length)return;t+='\n*'+gr.t+'* ('+o.length+')\n'+o.map(x=>{const v=g(x[0]);return '- '+(gr.id==='it'?x[0]+' '+x[1]:label(x))+' – '+gr.st[v.s]+(v.n?' ('+v.n+')':'')}).join('\n')+'\n'});
+ copy(t.trim(),'Resumo copiado')});
+
+addEventListener('claude:export',e=>e.detail.setRows('#main .it',G.flatMap(gr=>gr.items.map(x=>{const v=g(x[0]);return {'Seção':gr.t,'Item':gr.id==='it'?x[0]+' '+x[1]:label(x),'Status':gr.st[v.s],'Observação':v.n,'Atualizado':v.d}}))));
+
+function start(d){if(d&&d.f){f=d.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.f===f)))}if(d&&d.q){q=d.q;$('#q').value=q}render()}
+const H=window.claude?.hot;H?.snapshot?.(()=>({f,q}));
+H?.ready?H.ready(start):start(H?.data??{});
+flag('Conectando…');
+(window.claude?.use?window.claude.use('artifact'):Promise.resolve(null)).then(a=>{A=a;flag(a?'Sincronizado':'Salvo só neste navegador')}).catch(()=>flag('Salvo só neste navegador'));
+}
+</script>
+</body>
+</html>
