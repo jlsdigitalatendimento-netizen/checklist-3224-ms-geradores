@@ -73,6 +73,7 @@ button,input{font:inherit;color:inherit}
     <button class="chip" data-f="all" aria-pressed="true">Todos</button>
     <button class="chip" data-f="open" aria-pressed="false">Em aberto</button>
     <button class="chip" data-f="done" aria-pressed="false">Aprovados</button>
+    <button class="chip" data-f="na" aria-pressed="false">Não aplicável</button>
    </div>
   </div>
   <div class="tools" style="padding-top:0">
@@ -102,6 +103,8 @@ section{padding-top:34px}
 .seg button[aria-pressed=true]{color:var(--bg);background:var(--ink);font-weight:600}
 .seg button[aria-pressed=true].s0{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .seg button[aria-pressed=true].s3{background:var(--acc);color:#fff}
+.seg button[aria-pressed=true].s4{background:var(--card);color:var(--mut);text-decoration:line-through;box-shadow:inset 0 0 0 2px var(--mut)}
+.it.na .nm{color:var(--mut);text-decoration:line-through}
 .nt{display:grid;gap:2px}
 .nt input{height:44px;padding:0 12px;border:1px solid var(--line);background:var(--card);font-size:16px;width:100%}
 .nt small{font-size:13px;color:var(--mut)}
@@ -123,7 +126,7 @@ const $=s=>document.querySelector(s);
 const PR=document.documentElement.cloneNode(true);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const G=[
- {id:'cert',t:'Certificados de qualidade',sub:'Materiais e componentes',st:['Pendente','Solicitado','Recebido','Aprovado'],items:[
+ {id:'cert',t:'Certificados de qualidade',sub:'Materiais e componentes',st:['Pendente','Solicitado','Recebido','Aprovado','Não aplicável'],items:[
   ['c01','Transformador de corrente','SASSI','ST42','3 un.'],
   ['c02','Transformador de corrente','SASSI','ST30B','1 un.'],
   ['c03','Disjuntor geral de entrada','ABB'],
@@ -152,13 +155,13 @@ const G=[
   ['c26','Chapas'],
   ['c27','Pintura da carenagem'],
   ['c28','Jateamento']]},
- {id:'rel',t:'Relatórios',sub:'Ensaios e inspeções',st:['Pendente','Em execução','Emitido','Aprovado'],items:[
+ {id:'rel',t:'Relatórios',sub:'Ensaios e inspeções',st:['Pendente','Em execução','Emitido','Aprovado','Não aplicável'],items:[
   ['r01','Relatório do tanque'],
   ['r02','Relatório de estanqueidade da bacia'],
   ['r03','Relatório de espessura da camada de tinta','','Ref. IT.PINT.003'],
   ['r04','Relatório de torque','','Ref. IT.MON.002'],
   ['r05','Relatório dimensional','','Ref. IT.CQ.003']]},
- {id:'it',t:'Instruções de trabalho',sub:'ITs preenchidas',st:['Pendente','Em preenchimento','Preenchida','Aprovada'],items:[
+ {id:'it',t:'Instruções de trabalho',sub:'ITs preenchidas',st:['Pendente','Em preenchimento','Preenchida','Aprovada','Não aplicável'],items:[
   ['IT.CAR.001','Inspeção visual da carenagem'],
   ['IT.COM.006','Teste funcional do sistema'],
   ['IT.CQ.003','Controle dimensional'],
@@ -183,7 +186,7 @@ const name=(gr,x)=>gr.id==='it'?x[1]:x[1];
 function render(){
  $('#nav').innerHTML=G.map(gr=>'<a href="#'+gr.id+'">'+esc(gr.t)+'</a>').join('');
  $('#main').innerHTML=G.map(gr=>'<section id="'+gr.id+'"><div class="sh"><h2>'+esc(gr.t)+'</h2><span data-c="'+gr.id+'"></span></div>'+
-  gr.items.map(x=>{const v=g(x[0]);return '<div class="it" data-id="'+esc(x[0])+'" data-g="'+gr.id+'"><div><div class="nm">'+esc(name(gr,x))+'</div><div class="mt">'+(meta(gr,x)||'&nbsp;')+'</div></div>'+
+  gr.items.map(x=>{const v=g(x[0]);return '<div class="it'+(v.s===4?' na':'')+'" data-id="'+esc(x[0])+'" data-g="'+gr.id+'"><div><div class="nm">'+esc(name(gr,x))+'</div><div class="mt">'+(meta(gr,x)||'&nbsp;')+'</div></div>'+
    '<div class="seg" role="group" aria-label="Status">'+gr.st.map((s,k)=>'<button class="s'+k+'" data-s="'+k+'" aria-pressed="'+(v.s===k)+'">'+esc(s)+'</button>').join('')+'</div>'+
    '<label class="nt"><input id="n-'+esc(x[0])+'" placeholder="Observação (fornecedor, nº do certificado…)" value="'+esc(v.n)+'"><small>'+(v.d?'Atualizado em '+esc(v.d):'&nbsp;')+'</small></label></div>'}).join('')+
   '<div class="empty" hidden>Nenhum item neste filtro.</div></section>').join('');
@@ -191,23 +194,23 @@ function render(){
 }
 function stats(){
  let tot=0,sum=0;
- const rows=G.map(gr=>{let s=0,ap=0;gr.items.forEach(x=>{const v=g(x[0]).s;s+=v;ap+=v===3?1:0});tot+=gr.items.length*3;sum+=s;
-  const c=document.querySelector('[data-c="'+gr.id+'"]');if(c)c.innerHTML='<b>'+ap+'</b> de '+gr.items.length+' aprovados';
-  return {gr,ap,p:s/(gr.items.length*3)*100,a:ap/gr.items.length*100}});
- $('#pct').innerHTML=Math.round(sum/tot*100)+'<small>%</small>';
- $('#bars').innerHTML=rows.map(r=>'<div class="bar"><span><b>'+esc(r.gr.t)+'</b></span><span>'+r.ap+'/'+r.gr.items.length+' aprovados</span><div class="track"><i style="width:'+r.a+'%"></i><i style="width:'+r.p+'%"></i></div></div>').join('');
+ const rows=G.map(gr=>{let s=0,ap=0,n=0,na=0;gr.items.forEach(x=>{const v=g(x[0]).s;if(v===4){na++;return}n++;s+=v;ap+=v===3?1:0});tot+=n*3;sum+=s;
+  const c=document.querySelector('[data-c="'+gr.id+'"]');if(c)c.innerHTML='<b>'+ap+'</b> de '+n+' aprovados'+(na?' · '+na+' não aplicável'+(na>1?'s':''):'');
+  return {gr,ap,n,p:n?s/(n*3)*100:100,a:n?ap/n*100:100}});
+ $('#pct').innerHTML=(tot?Math.round(sum/tot*100):100)+'<small>%</small>';
+ $('#bars').innerHTML=rows.map(r=>'<div class="bar"><span><b>'+esc(r.gr.t)+'</b></span><span>'+r.ap+'/'+r.n+' aprovados</span><div class="track"><i style="width:'+r.a+'%"></i><i style="width:'+r.p+'%"></i></div></div>').join('');
 }
 function filter(){
  const qq=q.trim().toLowerCase();
  document.querySelectorAll('section').forEach(sec=>{let n=0;
-  sec.querySelectorAll('.it').forEach(el=>{const v=g(el.dataset.id).s;const ok=(f==='all'||(f==='open'&&v<3)||(f==='done'&&v===3))&&(!qq||el.textContent.toLowerCase().includes(qq)||($('#n-'+CSS.escape(el.dataset.id))?.value||'').toLowerCase().includes(qq));el.hidden=!ok;n+=ok?1:0});
+  sec.querySelectorAll('.it').forEach(el=>{const v=g(el.dataset.id).s;const ok=(f==='all'||(f==='open'&&v<3)||(f==='done'&&v===3)||(f==='na'&&v===4))&&(!qq||el.textContent.toLowerCase().includes(qq)||($('#n-'+CSS.escape(el.dataset.id))?.value||'').toLowerCase().includes(qq));el.hidden=!ok;n+=ok?1:0});
   sec.querySelector('.empty').hidden=n>0});
 }
 function flag(t){$('#flag').textContent=t}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
 const DB='https://checklist-3224-ms-default-rtdb.firebaseio.com/p3224/i';
 const cache=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-const clean=v=>{if(!v||typeof v!=='object')return null;const s=+v.s;return {s:s>=0&&s<=3?Math.floor(s):0,n:typeof v.n==='string'?v.n.slice(0,300):'',d:typeof v.d==='string'?v.d.slice(0,10):''}};
+const clean=v=>{if(!v||typeof v!=='object')return null;const s=+v.s;return {s:s>=0&&s<=4?Math.floor(s):0,n:typeof v.n==='string'?v.n.slice(0,300):'',d:typeof v.d==='string'?v.d.slice(0,10):''}};
 async function put(id){
  flag('Salvando…');cache();
  try{const r=await fetch(DB+'/'+encodeURIComponent(id)+'.json',{method:'PUT',body:JSON.stringify(g(id))});if(!r.ok)throw r.status;flag('Salvo · compartilhado')}
@@ -216,14 +219,14 @@ async function put(id){
 function set(id,patch){S.i[id]={...g(id),...patch,d:today()};put(id)}
 function row(id){
  const it=document.querySelector('.it[data-id="'+CSS.escape(id)+'"]');if(!it)return;const v=g(id);
- it.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.s===v.s)));
+ it.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.s===v.s)));it.classList.toggle('na',v.s===4);
  const inp=it.querySelector('input');if(inp&&document.activeElement!==inp)inp.value=v.n;
  it.querySelector('small').textContent=v.d?'Atualizado em '+v.d:'\u00a0';
 }
 function remote(all){S.i={};for(const k in (all||{})){const c=clean(all[k]);if(c)S.i[k]=c}cache();G.forEach(gr=>gr.items.forEach(x=>row(x[0])));stats();filter()}
 
 $('#main').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const it=b.closest('.it');const k=+b.dataset.s;
- set(it.dataset.id,{s:k});it.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.s===k)));
+ set(it.dataset.id,{s:k});it.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.s===k)));it.classList.toggle('na',k===4);
  it.querySelector('small').textContent='Atualizado em '+today();stats();filter()});
 $('#main').addEventListener('change',e=>{const i=e.target.closest('input');if(!i)return;const it=i.closest('.it');set(it.dataset.id,{n:i.value.trim()});it.querySelector('small').textContent='Atualizado em '+today()});
 $('#q').addEventListener('input',e=>{q=e.target.value;filter()});
