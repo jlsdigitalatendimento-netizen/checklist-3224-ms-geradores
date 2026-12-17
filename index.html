@@ -127,6 +127,8 @@ const PR=document.documentElement.cloneNode(true);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const G=[
  {id:'cert',t:'Certificados de qualidade',sub:'Materiais e componentes',st:['Pendente','Solicitado','Recebido','Aprovado','Não aplicável'],items:[
+  ['c30','Motor'],
+  ['c31','Alternador'],
   ['c01','Transformador de corrente','SASSI','ST42','3 un.'],
   ['c02','Transformador de corrente','SASSI','ST30B','1 un.'],
   ['c03','Disjuntor geral de entrada','ABB'],
